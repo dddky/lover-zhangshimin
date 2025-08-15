@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致张诗敏的告白</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        love: {
+                            light: '#FF85A2',
+                            DEFAULT: '#FF4D6D',
+                            dark: '#C9184A'
+                        },
+                        star: '#E0E0E0'
+                    },
+                    fontFamily: {
+                        romantic: ['"Noto Serif SC"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            }
+            .heart-beat {
+                animation: heartbeat 1.5s ease-in-out infinite;
+            }
+            .meteor {
+                position: absolute;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8));
+                border-radius: 50%;
+                transform-origin: top right;
+                z-index: 10;
+            }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+    </style>
+    
+    <!-- 引入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-black min-h-screen overflow-hidden font-romantic relative">
+    <!-- 星空背景 -->
+    <div id="stars" class="absolute inset-0 z-0"></div>
+    
+    <!-- 主要内容 -->
+    <div class="relative z-20 flex flex-col items-center justify-center min-h-screen px-4">
+        <!-- 爱心容器 -->
+        <div class="relative my-8 flex items-center justify-center">
+            <!-- 左侧爱心 -->
+            <div id="heart-left" class="w-48 h-48 md:w-64 md:h-64 bg-love transform -rotate-12 transition-all duration-3000 ease-in-out"></div>
+            
+            <!-- 右侧爱心 -->
+            <div id="heart-right" class="w-48 h-48 md:w-64 md:h-64 bg-love transform rotate-12 transition-all duration-3000 ease-in-out"></div>
+            
+            <!-- 名字 -->
+            <div class="absolute text-white text-3xl md:text-5xl font-bold z-30 heart-beat text-shadow">
+                张诗敏
+            </div>
+        </div>
+        
+        <!-- 告白诗句 -->
+        <div class="text-white text-center mt-8 max-w-md mx-auto px-4 space-y-4 z-30">
+            <p class="text-lg md:text-xl opacity-0 transition-opacity duration-2000" id="line1">遇见你，是银河赠我的糖</p>
+            <p class="text-lg md:text-xl opacity-0 transition-opacity duration-2000 delay-1000" id="line2">每一次心动，都是为你而跳</p>
+            <p class="text-lg md:text-xl opacity-0 transition-opacity duration-2000 delay-2000" id="line3">愿化作星辰，永远守护着你</p>
+            <p class="text-lg md:text-xl opacity-0 transition-opacity duration-2000 delay-3000" id="line4">往后余生，风雪是你，平淡是你</p>
+            <p class="text-lg md:text-xl opacity-0 transition-opacity duration-2000 delay-4000" id="line5">张诗敏，我爱你</p>
+        </div>
+        
+        <!-- 交互提示 -->
+        <div class="absolute bottom-8 text-white/70 text-sm z-30 animate-pulse">
+            <p>点击屏幕，会有惊喜哦 ❤️</p>
+        </div>
+    </div>
+    
+    <script>
+        // 创建星星背景
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                const size = Math.random() * 2 + 1;
+                
+                star.style.position = 'absolute';
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.backgroundColor = 'white';
+                star.style.borderRadius = '50%';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.opacity = Math.random() * 0.8 + 0.2;
+                star.style.animation = `twinkle ${Math.random() * 3 + 2}s infinite alternate`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 添加闪烁动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes twinkle {
+                from { opacity: 0.2; }
+                to { opacity: 1; }
+            }
+            
+            @keyframes meteorFall {
+                0% {
+                    transform: rotate(-45deg) translateX(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: rotate(-45deg) translateX(-1000px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // 创建流星
+        function createMeteor() {
+            const meteor = document.createElement('div');
+            meteor.classList.add('meteor');
+            
+            // 随机流星大小和位置
+            const width = Math.random() * 5 + 1;
+            const height = Math.random() * 150 + 50;
+            const left = Math.random() * 100 + 100; // 从屏幕右侧外开始
+            const top = Math.random() * 50;
+            
+            meteor.style.width = `${width}px`;
+            meteor.style.height = `${height}px`;
+            meteor.style.left = `${left}%`;
+            meteor.style.top = `${top}%`;
+            
+            // 随机动画持续时间
+            const duration = Math.random() * 2 + 1;
+            meteor.style.animation = `meteorFall ${duration}s linear`;
+            
+            document.body.appendChild(meteor);
+            
+            // 动画结束后移除流星元素
+            setTimeout(() => {
+                meteor.remove();
+            }, duration * 1000);
+        }
+        
+        // 定时创建流星
+        function startMeteorShower() {
+            setInterval(createMeteor, 1500);
+            
+            // 初始创建几颗流星
+            for (let i = 0; i < 3; i++) {
+                setTimeout(createMeteor, i * 500);
+            }
+        }
+        
+        // 爱心交汇动画
+        function animateHearts() {
+            const heartLeft = document.getElementById('heart-left');
+            const heartRight = document.getElementById('heart-right');
+            
+            // 初始位置分离
+            heartLeft.style.transform = 'rotate(-12deg) translateX(-60px)';
+            heartRight.style.transform = 'rotate(12deg) translateX(60px)';
+            heartLeft.style.opacity = '0.8';
+            heartRight.style.opacity = '0.8';
+            
+            // 3秒后让爱心交汇
+            setTimeout(() => {
+                heartLeft.style.transform = 'rotate(-12deg) translateX(-20px)';
+                heartRight.style.transform = 'rotate(12deg) translateX(20px)';
+                
+                // 显示诗句
+                document.getElementById('line1').style.opacity = '1';
+                document.getElementById('line2').style.opacity = '1';
+                document.getElementById('line3').style.opacity = '1';
+                document.getElementById('line4').style.opacity = '1';
+                document.getElementById('line5').style.opacity = '1';
+            }, 1000);
+        }
+        
+        // 点击屏幕时增加流星
+        document.addEventListener('click', () => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createMeteor, i * 200);
+            }
+            
+            // 点击时爱心脉动效果增强
+            const nameElement = document.querySelector('.heart-beat');
+            nameElement.style.animation = 'heartbeat 0.8s ease-in-out 3';
+            setTimeout(() => {
+                nameElement.style.animation = 'heartbeat 1.5s ease-in-out infinite';
+            }, 2400);
+        });
+        
+        // 爱心形状CSS
+        const heartStyle = document.createElement('style');
+        heartStyle.textContent = `
+            #heart-left, #heart-right {
+                position: relative;
+                width: 100px;
+                height: 90px;
+            }
+            
+            #heart-left:before, #heart-left:after,
+            #heart-right:before, #heart-right:after {
+                content: "";
+                position: absolute;
+                top: 0;
+                width: 52px;
+                height: 80px;
+                border-radius: 50px 50px 0 0;
+                background: inherit;
+            }
+            
+            #heart-left:before, #heart-right:before {
+                left: 50px;
+                transform: rotate(-45deg);
+                transform-origin: 0 100%;
+            }
+            
+            #heart-left:after, #heart-right:after {
+                left: 0;
+                transform: rotate(45deg);
+                transform-origin: 100% 100%;
+            }
+        `;
+        document.head.appendChild(heartStyle);
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', () => {
+            createStars();
+            animateHearts();
+            startMeteorShower();
+        });
+    </script>
+</body>
+</html>
